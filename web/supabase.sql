@@ -2,7 +2,8 @@
 -- re-running is safe). The browser (anon key) can only call the three functions below; the tables are
 -- read with the service key by fetch_sessions.py.
 --
--- Delete a test session (pid 999) so that link can be used again:
+-- A participant who reloads or closes the page just opens their link again and continues (resume_session).
+-- To make someone start over from scratch instead, or to reuse the test link (pid 999), delete their session:
 --   delete from events where sid = (select sid from sessions where pid = 999);
 --   delete from sessions where pid = 999;
 
@@ -65,5 +66,37 @@ begin
   update sessions set finished_at = now() where sid = p_sid and finished_at is null;
 end $$;
 
-revoke execute on function claim_session(int, uuid, jsonb), log_events(uuid, jsonb), finish_session(uuid) from public;
-grant execute on function claim_session(int, uuid, jsonb), log_events(uuid, jsonb), finish_session(uuid) to anon;
+-- Picking up where they left off: someone who reloads, closes the page or switches device opens the same link
+-- and continues. Every call hands out the next segment number; that page load numbers its events from
+-- segment * 100000 (log.js), so they never collide with events an earlier page load has yet to upload.
+alter table sessions add column if not exists resumes int not null default 0;
+
+-- null = pid not started; {"finished": true}; otherwise the session to continue and what the server already has.
+create or replace function resume_session(p_pid int) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare s_sid uuid; s_fin timestamptz; s_seg int;
+begin
+  select sid, finished_at into s_sid, s_fin from sessions where pid = p_pid;
+  if not found then return null; end if;
+  if s_fin is not null then return jsonb_build_object('finished', true); end if;
+  update sessions set resumes = resumes + 1 where sid = s_sid returning resumes into s_seg;
+  return jsonb_build_object(
+    'sid', s_sid,
+    'seg', s_seg,
+    'runs_started', coalesce((select jsonb_agg(distinct payload->>'run') from events
+                              where sid = s_sid and payload->>'type' = 'run_start'), '[]'),
+    'runs_done', coalesce((select jsonb_agg(distinct payload->>'run') from events
+                           where sid = s_sid and payload->>'type' = 'run_end'), '[]'),
+    'blocks_done', coalesce((select jsonb_agg(distinct (payload->>'block')::int) from events
+                             where sid = s_sid and payload->>'type' = 'questionnaire'), '[]'),
+    'tickets', (select count(*) from events where sid = s_sid and payload->>'type' = 'ticket'),
+    'tickets_correct', (select count(*) from events
+                        where sid = s_sid and payload->>'type' = 'ticket' and (payload->>'correct')::boolean),
+    'stops', coalesce((select jsonb_agg(payload->>'kind') from events
+                       where sid = s_sid and payload->>'type' = 'stop'), '[]'));
+end $$;
+
+revoke execute on function claim_session(int, uuid, jsonb), log_events(uuid, jsonb), finish_session(uuid),
+  resume_session(int) from public;
+grant execute on function claim_session(int, uuid, jsonb), log_events(uuid, jsonb), finish_session(uuid),
+  resume_session(int) to anon;

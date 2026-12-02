@@ -55,9 +55,13 @@ def main():
             continue
         ev = get_all(f"events?select=seq,payload&sid=eq.{s['sid']}&order=seq")
         out.write_text("".join(json.dumps(e["payload"]) + "\n" for e in ev))
-        gaps = (ev[-1]["seq"] + 1 - len(ev)) if ev else 0
+        last = {}  # segment (page load) -> its highest seq; each numbers its events from segment * SEG
+        for e in ev:
+            last[e["seq"] // common.SEG] = e["seq"]
+        gaps = sum(q % common.SEG + 1 for q in last.values()) - len(ev)
         print(f"p{s['pid']}: {len(ev)} events, started {s['started_at']}, "
               f"{'finished ' + s['finished_at'] if s['finished_at'] else 'NOT finished'}"
+              f"{f', came back {len(last) - 1}x' if len(last) > 1 else ''}"
               f"{f', {gaps} missing seq' if gaps else ''} -> {out}")
 
 

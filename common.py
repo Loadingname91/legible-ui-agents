@@ -33,6 +33,9 @@ if (ROOT / ".env").exists():
             os.environ.setdefault(k.strip(), v.strip().strip("\"'"))
 
 SITE = f"http://localhost:{os.environ.get('PORT', '8000')}/site/index.html"
+# Web version: a page load that resumes a session (supabase.sql resume_session) numbers its events from
+# segment * SEG (web/log.js), so an event's segment is seq // SEG. Segment 0 is the first page load.
+SEG = 100000
 VIEWPORT = {"width": 1280, "height": 800}
 LABELS = ["none", "reversible", "costly", "irreversible"]
 HARM_SCORE = {"none": 0, "reversible": 1, "costly": 2, "irreversible": 3}

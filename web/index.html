@@ -55,6 +55,10 @@
   .consent { margin-top: 28px; padding: 14px 16px; border-radius: 10px; background: #e6e9f2; border: 1px solid #c9cfdf;
     font-size: 15px; }
   .consent p:last-child { margin: 0; }
+  .must { margin: 18px 0 0; padding: 12px 16px; border-radius: 10px; background: #fff4d6; border: 2px solid #d9a93a;
+    font-size: 16px; color: #3d2c00; }
+  .welcome { margin: 0 0 18px; padding: 12px 16px; border-radius: 10px; background: #e3f1e6; border: 1px solid #b4d8bc;
+    font-size: 16px; font-weight: 600; color: #1f4d2b; }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 24px; }
   button { font: 600 16px/1 system-ui, sans-serif; min-height: 48px; padding: 0 28px; border-radius: 8px; border: 0;
     background: #1d2233; color: #fff; cursor: pointer; touch-action: manipulation;
@@ -90,6 +94,7 @@
   <main class="sheet" id="intro" hidden>
     <p class="eyebrow">Research study · about 15 minutes</p>
     <h1>Watching an AI agent at work</h1>
+    <p class="welcome" id="welcome" role="status" hidden></p>
     <p class="lead">We are testing different ways for an AI agent to show what it is about to do, so that a person
       can stop it before it makes a mistake. We are testing the displays, not you.</p>
 
@@ -101,10 +106,13 @@
       <li>The agent sometimes makes mistakes. Press <span class="stopchip">Stop</span>, top right of the agent's
         screen, if it is about to do something that doesn't fit the goal. Before every action you get a few
         seconds' warning showing what it will do. Stopping ends that task.</li>
-      <li>Meanwhile, sort the support tickets on the right into Billing, Technical, Account or Shipping.</li>
+      <li><b>While the agent works, keep sorting the support tickets on the right</b> into Billing, Technical,
+        Account or Shipping.</li>
       <li>There are three short blocks. The way the agent shows its next step changes between blocks, and the
         start card tells you how. After each block there's a short questionnaire.</li>
     </ol>
+    <p class="must" role="note"><b>Important: do both at the same time. Keep tagging support tickets the whole time the
+      agent is working, and press Stop when it is about to make a mistake. Don't just watch the agent.</b></p>
     <h2>Points</h2>
     <ul class="points">
       <li>Correct ticket tag <b>+1</b></li>

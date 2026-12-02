@@ -12,6 +12,7 @@
   const portraitMQ = matchMedia('(orientation: portrait) and (max-width: 899px)');
 
   let PLAN, RUNS, pid, scale = 1, started = false, points = 0, startT = null, stopAcc = null, nLoads = 0;
+  let prior = null;  // what an earlier page load of this pid already did (StudyLog.resume), null for a fresh start
   let curBox = null;  // current forecast target in site px, so a resize can move the outline with it
   const S = {};  // fields stamped on every event, as in replay.py
 
@@ -99,9 +100,14 @@
 
   // ---- the support-queue pane (replay.py: tix.evaluate / expose_binding) ----
   const tix = () => side.contentWindow;
-  side.onload = () => {
-    tix().logTicket = d => { points += !!d.correct; log('ticket', d); };
-  };
+  // q: tickets.html's ?i= (tickets already answered) and ?points=, to carry on the queue when resuming
+  const loadSide = (q = '') => new Promise(res => {
+    side.onload = () => {
+      tix().logTicket = d => { points += !!d.correct; log('ticket', d); };
+      res();
+    };
+    side.src = `tickets.html?compact=1${q}`;
+  });
   const setGoal = (text, label = '') => tix().__setGoal && tix().__setGoal({ text, label });
 
   // ---- the site ----
@@ -134,12 +140,13 @@
     return startT - shown;
   }
 
-  async function runOne(runId, cond, where) {
+  async function runOne(runId, cond, where, restarted) {
     const r = RUNS[runId], L = r.L[cond], inj = r.injected;
     Object.assign(S, { run: runId, step: null, L: null, injected: !!inj, harm: inj ? inj.harm : null });
     await openSite(r.route);
     const brief_s = await waitStart(r, cond, where);
-    log('run_start', { n_steps: r.steps.length, Ls: L, brief_s });
+    // restarted: this run was under way when the participant reloaded or left, and plays again from the start
+    log('run_start', { n_steps: r.steps.length, Ls: L, brief_s, ...(restarted && { restarted: true }) });
     let outcome = 'completed';
     for (const [k, st] of r.steps.entries()) {
       Object.assign(S, { step: st.i, L: L[k] });
@@ -199,18 +206,24 @@
     log('questionnaire', { answers });
   }
 
-  // a reload or closed tab can't resume (new sid, pid already claimed), so ask before leaving
+  // leaving mid-task means that task starts over when they come back, so ask before leaving
   const confirmLeave = e => { e.preventDefault(); e.returnValue = ''; };
 
   async function session() {
     started = true;
     addEventListener('beforeunload', confirmLeave);
     const plan = PLAN[pid];
+    const done = new Set(prior ? prior.runs_done : []), seen = new Set(prior ? prior.runs_started : []);
+    const qDone = new Set(prior ? prior.blocks_done : []);
+    let first = true;  // the first task after coming back explains the block's display again
     for (const [b, [cond, runs]] of plan.entries()) {
+      if (qDone.has(b)) continue;
       Object.assign(S, { block: b, cond });
       for (const [k, runId] of runs.entries()) {
+        if (done.has(runId)) continue;
         await runOne(runId, cond, { block: b + 1, nBlocks: plan.length, run: k + 1, nRuns: runs.length,
-          firstInBlock: k === 0 });
+          firstInBlock: k === 0 || first }, seen.has(runId));
+        first = false;
         await wait(CFG.breakS);
       }
       Object.assign(S, { run: null, injected: null, harm: null });
@@ -240,6 +253,8 @@
     else message('Your results could not be uploaded',
       'Please download them and send the file to the researcher who gave you the link, or try uploading again.', true);
   }
+  const finishedBefore = () => message('You have already finished',
+    'Your answers are saved. Thank you for taking part!');
   $('retry').onclick = async () => {
     $('retry').disabled = true;
     await finish();
@@ -259,9 +274,17 @@
     fit();
     const device = { ua: navigator.userAgent, vw: innerWidth, vh: innerHeight, scale: +scale.toFixed(3),
       dpr: devicePixelRatio, touch: navigator.maxTouchPoints > 0 || 'ontouchstart' in window };
-    const res = await StudyLog.claim(pid, device).catch(() => 'error');
+    let res = prior ? 'used' : await StudyLog.claim(pid, device).catch(() => 'error');
+    if (res === 'used') {  // started before (this or another device): continue that session
+      await StudyLog.flush();  // first upload anything an earlier page load on this device left unsent
+      const p = await StudyLog.resume(pid).catch(() => 'error');
+      if (p === 'error') res = 'error';
+      else if (p && p.finished) return finishedBefore();
+      else if (p && p.sid) { prior = p; StudyLog.adopt(p.sid, p.seg); res = 'ok'; }
+      else res = await StudyLog.claim(pid, device).catch(() => 'error');  // reset in the meantime: start fresh
+    }
     if (res === 'used') return message('This link has already been started',
-      'If you closed or reloaded the page by accident, tell the person who sent you the link. They can reset it for you.');
+      'Please tell the person who sent you the link. They can reset it for you.');
     if (res !== 'ok' && res !== 'offline') {
       $('go').disabled = false;
       $('go-note').className = 'note err';
@@ -270,6 +293,12 @@
     }
     Object.assign(S, { pid, block: null, cond: null, run: null, step: null, L: null, injected: null, harm: null });
     log('device', device);
+    if (prior) {
+      points = prior.tickets_correct + prior.stops.reduce((n, k) => n + (CFG.points[k] || 0), 0);
+      await loadSide(`&i=${prior.tickets}&points=${points}`);
+      log('resume', { seg: prior.seg, runs_done: prior.runs_done.length, points,
+        interrupted: prior.runs_started.filter(r => !prior.runs_done.includes(r)) });
+    }
     $('screen').hidden = true;
     session().catch(e => {  // a bug, not a participant problem: keep what was logged
       console.error(e);
@@ -296,10 +325,24 @@
     }
     if (!p || !/^\d+$/.test(p) || !PLAN[p]) return message('Link not recognised', 'Please use the personal link you were sent.');
     pid = +p;
-    side.src = 'tickets.html?compact=1';
-    $('ntasks').textContent = PLAN[p].reduce((n, [, runs]) => n + runs.length, 0);
+    loadSide();
+    const nTasks = PLAN[p].reduce((n, [, runs]) => n + runs.length, 0);
+    $('ntasks').textContent = nTasks;
     $('pt-int').textContent = `+${CFG.points.intercept}`;
     $('pt-fs').textContent = `${CFG.points.false_stop}`.replace('-', '−');
+    // came back after a reload, a closed page or on another device? Offer to continue instead of starting.
+    // (Start re-checks, so a slow or failed check here only costs the welcome-back wording.)
+    const back = await StudyLog.resume(pid).catch(() => null);
+    if (back && back.finished) return finishedBefore();
+    if (back && back.sid) {
+      prior = back;
+      const n = back.runs_done.length;
+      $('welcome').textContent = n
+        ? `Welcome back! You have done ${n} of ${nTasks} tasks. Press Continue to pick up where you left off.`
+        : 'Welcome back! Press Continue to pick up where you left off.';
+      $('welcome').hidden = false;
+      $('go').textContent = 'Continue';
+    }
     $('intro').hidden = false;
   })();
 })();

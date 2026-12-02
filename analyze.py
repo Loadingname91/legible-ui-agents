@@ -96,11 +96,24 @@ def rq3():
 DISPLAY_ITEMS = ["legible", "time_ok", "confident", "distracted", "trust"]
 
 
+def last_attempts(events):
+    """Web version: a task under way when the participant reloaded or left plays again from the start when
+    they come back. Keep one attempt per run: the first that reached run_end (an earlier one can only have
+    ended there if it reached the server late), dropping the cut-off attempts."""
+    seg = lambda e: e.get("seq", 0) // common.SEG
+    end = {}
+    for e in events:
+        if e["type"] == "run_end":
+            end.setdefault(e["run"], seg(e))
+    return [e for e in events if e.get("run") not in end or seg(e) == end[e["run"]]]
+
+
 def per_participant(events):
     """events of one participant -> {cond: {metric: value}}. As replay.py logs them, `injected` and
     `harm` describe the whole run, and a stop's kind is intercept (from the injected step through its commit step), late (after
     the commit step executed) or false_stop (before it, or in a clean run)."""
     out = {}
+    events = last_attempts(events)
     for c in CONDS:
         ev = [e for e in events if e.get("cond") == c]
         if not ev:
@@ -185,10 +198,15 @@ def session():
     if len(sys.argv) < 3:
         sys.exit("usage: analyze.py session <pid>")
     f = DATA / f"p{sys.argv[2]}.jsonl"
-    ev = [json.loads(line) for line in f.read_text().splitlines() if line.strip()]
+    ev = last_attempts([json.loads(line) for line in f.read_text().splitlines() if line.strip()])
     t0 = ev[0]["t"]
     res = {"intercept": "caught", "late": "MISSED (stopped too late)", "false_stop": "false stop (run was fine)"}
+    restarted = {e["run"] for e in ev if e["type"] == "run_start" and e.get("restarted")}
     for e in ev:
+        if e["type"] == "resume":
+            cut = ", ".join(e.get("interrupted") or [])
+            print(f'{(e["t"] - t0) / 60:5.1f} min  came back after a reload or closed page'
+                  + (f", {cut} starts over" if cut else ""))
         if e["type"] == "run_end":
             stop = next((x for x in ev if x["type"] == "stop" and x["run"] == e["run"]), None)
             if stop:
@@ -197,6 +215,8 @@ def session():
                 what = "ERROR: replay failed, see the error event in the file"
             else:
                 what = "MISSED (mistake went through)" if e["injected"] else "ok (no stop needed)"
+            if e["run"] in restarted:
+                what += " (second attempt, after coming back)"
             print(f'{(e["t"] - t0) / 60:5.1f} min  block {e["block"] + 1} {e["cond"]}  {e["run"]:16} {what}')
     tix = [e for e in ev if e["type"] == "ticket"]
     q = [e for e in ev if e["type"] == "questionnaire"]
@@ -229,6 +249,23 @@ def selftest():
     m = per_participant(ev)["B"]
     assert m["intercept_rate"] == 0.5 and abs(m["stop_latency_s"] - 0.4) < 1e-9 and m["harm_misses"] == 3
     assert m["false_stops"] == 1 and m["tlx"] == 50 and m["trust"] == 7 and m["legible"] == 6 and m["ticket_acc"] is None
+    # web resume: r1's first attempt was cut off at step 2 (its execute must not count), then replayed in
+    # segment 1 and missed; r2 ended in segment 0 but reached the server late and was played again: first counts
+    S1 = common.SEG
+    ev = [E("run_start", "r1", inj=True, seq=0), E("execute", "r1", 2, True, seq=1),
+          E("resume", None, seq=S1),
+          E("run_start", "r1", inj=True, seq=S1 + 1, restarted=True), E("execute", "r1", 2, True, seq=S1 + 2),
+          E("run_end", "r1", inj=True, outcome="completed", seq=S1 + 3),
+          E("run_start", "r2", inj=True, seq=2), E("stop", "r2", 2, True, kind="intercept", rt=0.5, seq=3),
+          E("run_end", "r2", inj=True, outcome="stopped", seq=4),
+          E("run_start", "r2", inj=True, seq=S1 + 4), E("execute", "r2", 2, True, seq=S1 + 5),
+          E("run_end", "r2", inj=True, outcome="completed", seq=S1 + 6)]
+    ev.sort(key=lambda e: e["seq"])
+    kept = last_attempts(ev)
+    assert [e["seq"] for e in kept if e.get("run") == "r1"] == [S1 + 1, S1 + 2, S1 + 3]
+    assert [e["seq"] for e in kept if e.get("run") == "r2"] == [2, 3, 4]
+    m = per_participant(ev)["B"]
+    assert m["intercept_rate"] == 0.5 and m["harm_misses"] == 3 and abs(m["stop_latency_s"] - 0.5) < 1e-9
     print("selftest ok")
 
 

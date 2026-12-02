@@ -149,13 +149,13 @@ https://legible-ui-agents.vercel.app/?p=1
 …
 ```
 
-Keep a list of who has which number. Don't send the same number twice: a link that has been started refuses to start again. The intro page explains the study, so no briefing is needed, but tell them:
+Keep a list of who has which number. Don't send the same number twice: opening a link that has been started continues that person's session. The intro page explains the study, so no briefing is needed, but tell them:
 - it takes about 15 minutes, in one sitting, somewhere quiet;
 - on a phone, hold it sideways (landscape);
-- don't reload or close the page until it says their answers are saved;
+- if they reload or close the page by accident, they just open the link again, on any device, and press Continue;
 - they can drag the divider between the agent's screen and the support queue to make either side bigger. The width is remembered on that device, and each change is logged as a `layout` event.
 
-**If someone closed or reloaded by accident,** their link shows "This link has already been started". To let them start again, run this in the Supabase SQL editor with their number in place of 3:
+**If someone closed or reloaded by accident,** they open the same link again (the same device or another one) and press **Continue**. They pick up at the first task they hadn't finished; a task that was under way starts again from the beginning, with its points and the ticket queue carried over. `analyze.py session` shows where they came back, and the analysis counts only the finished attempt of a restarted task. To make someone start over from scratch instead, run this in the Supabase SQL editor with their number in place of 3:
 
 ```sql
 delete from events where sid = (select sid from sessions where pid = 3);
@@ -178,6 +178,8 @@ It never overwrites a file that already exists, and it skips the test number 999
 .venv/bin/python export_web.py
 cd web && npx vercel deploy --prod --yes --token "$VERCEL_TOKEN"     # after: set -a; . ../.env; set +a
 ```
+
+Before deploying a change to `web/`, `.venv/bin/python test_web_resume.py` plays a whole session in a hidden browser, with a reload and a switch of device partway, and checks that it picks up correctly. It uses test number 999 and wipes that session first.
 
 `export_web.py` precomputes everything (runs, timing, block order) from the Python code, so the website plays exactly what `replay.py` would. Never edit the generated files in `web/` by hand. Supabase setup lives in `web/supabase.sql` (pasted once into the SQL editor), and the keys live in `.env` (see `.env.example`).
 
