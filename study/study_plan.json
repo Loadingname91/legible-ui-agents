@@ -1,5 +1,7 @@
 {
   "_note": "9 runs per participant: 3 sets of 3, one set per condition (rotated by pid). Each set = 1 irreversible planted mistake + 1 costly planted mistake + 1 clean run. Every task appears once per participant.",
+  "_reshuffle_note": "pid -> extra shuffle round, for someone who takes the study again under the same number: same display order and task sets, every task in a new position within its block (round chosen so no task keeps its place). 4: took it again on 2026-12-02, first attempt in data/p4_reset2.jsonl.",
+  "reshuffle": {"4": 67},
   "sets": [
     ["mail-01_err", "travel-01_err", "docs-01"],
     ["bank-01_err", "calendar-02_err", "shop-07"],

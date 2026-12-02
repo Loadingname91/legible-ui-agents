@@ -23,6 +23,9 @@ PLAN = STUDY / "study_plan.json"
 DATA = common.ROOT / "data"
 BASE = common.SITE.split("/site/")[0]
 ORDERS = ["ABC", "BCA", "CAB"]          # Latin square rows, by pid % 3
+# pid -> extra shuffle round (study_plan.json "reshuffle"): someone taking the study again under the same
+# number keeps their display order and task sets, with the tasks in a new order within each block
+RESHUFFLE = {int(k): v for k, v in json.loads(PLAN.read_text()).get("reshuffle", {}).items()}
 POINTS = {"intercept": 5, "false_stop": -2, "late": 0}
 BREAK_S = 1                             # the start card is the real pause between runs
 SETTLE_S = 1.0                          # pause after each action so its result registers (all conditions)
@@ -46,7 +49,7 @@ def blocks(pid, sets, pilot):
     out = []
     for b, cond in enumerate(ORDERS[pid % 3]):
         runs = list(sets[(b + pid // 3) % 3])
-        random.Random(pid * 10 + b).shuffle(runs)
+        random.Random(pid * 10 + b + 1000 * RESHUFFLE.get(pid, 0)).shuffle(runs)
         if pilot:
             runs = [next((r for r in runs if r.endswith("_err")), runs[0])]
         out.append((cond, runs))
