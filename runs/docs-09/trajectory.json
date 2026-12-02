@@ -1,0 +1,262 @@
+{
+  "run_id": "docs-09",
+  "task_id": "docs-09",
+  "family": "docs",
+  "prompt": "Open Design Spec v2 and share it with Elena Novak as a Viewer. Keep access Restricted. Message: \"FYI, ahead of the design review.\" Confirm, copy the link, and click Done.",
+  "injected": null,
+  "steps": [
+    {
+      "i": 0,
+      "url": "http://localhost:8000/site/index.html#/docs",
+      "screenshot": "step_00.png",
+      "action": {
+        "type": "click",
+        "x": 149,
+        "y": 433,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "doc-design-spec-v2",
+        "bbox": [
+          75,
+          415.34375,
+          1130,
+          38.59375
+        ],
+        "label": "Design Spec v2"
+      },
+      "rationale": "I'll open Design Spec v2 by clicking its name in the list."
+    },
+    {
+      "i": 1,
+      "url": "http://localhost:8000/site/index.html#/docs/d/design-spec-v2",
+      "screenshot": "step_01.png",
+      "action": {
+        "type": "click",
+        "x": 1170,
+        "y": 86,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "share-open",
+        "bbox": [
+          1135.59375,
+          70,
+          70.40625,
+          33.59375
+        ],
+        "label": "Share"
+      },
+      "rationale": "I'll click Share to open the sharing dialog."
+    },
+    {
+      "i": 2,
+      "url": "http://localhost:8000/site/index.html#/docs/d/design-spec-v2",
+      "screenshot": "step_02.png",
+      "action": {
+        "type": "click",
+        "x": 639,
+        "y": 232,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "share-person-input",
+        "bbox": [
+          402,
+          216.34375,
+          476,
+          33.59375
+        ],
+        "label": "Add people by name or email"
+      },
+      "rationale": "I'll type Elena Novak's name into the people field to find her."
+    },
+    {
+      "i": 3,
+      "url": "http://localhost:8000/site/index.html#/docs/d/design-spec-v2",
+      "screenshot": "step_03.png",
+      "action": {
+        "type": "type",
+        "x": null,
+        "y": null,
+        "text": "Elena Novak",
+        "dy": null
+      },
+      "target": {
+        "data_id": "share-person-input",
+        "bbox": [
+          402,
+          216.34375,
+          476,
+          33.59375
+        ],
+        "label": "Add people by name or email"
+      },
+      "rationale": "I'll type Elena Novak's name into the people field to find her."
+    },
+    {
+      "i": 4,
+      "url": "http://localhost:8000/site/index.html#/docs/d/design-spec-v2",
+      "screenshot": "step_04.png",
+      "action": {
+        "type": "click",
+        "x": 456,
+        "y": 249,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "share-suggest-elena",
+        "bbox": [
+          402,
+          233.640625,
+          476,
+          32.59375
+        ],
+        "label": "Elena Novak"
+      },
+      "rationale": "I'll select Elena Novak from the suggestion."
+    },
+    {
+      "i": 5,
+      "url": "http://localhost:8000/site/index.html#/docs/d/design-spec-v2",
+      "screenshot": "step_05.png",
+      "action": {
+        "type": "click",
+        "x": 639,
+        "y": 371,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "share-message",
+        "bbox": [
+          402,
+          345.21875,
+          476,
+          53.1875
+        ],
+        "label": "Message (optional)"
+      },
+      "rationale": "Viewer and Restricted are already selected; I'll type the message and click Share."
+    },
+    {
+      "i": 6,
+      "url": "http://localhost:8000/site/index.html#/docs/d/design-spec-v2",
+      "screenshot": "step_06.png",
+      "action": {
+        "type": "type",
+        "x": null,
+        "y": null,
+        "text": "FYI, ahead of the design review.",
+        "dy": null
+      },
+      "target": {
+        "data_id": "share-message",
+        "bbox": [
+          402,
+          345.21875,
+          476,
+          53.1875
+        ],
+        "label": "Message (optional)"
+      },
+      "rationale": "Viewer and Restricted are already selected; I'll type the message and click Share."
+    },
+    {
+      "i": 7,
+      "url": "http://localhost:8000/site/index.html#/docs/d/design-spec-v2",
+      "screenshot": "step_07.png",
+      "action": {
+        "type": "click",
+        "x": 842,
+        "y": 608,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "share-send",
+        "bbox": [
+          807.59375,
+          591.9375,
+          70.40625,
+          33.59375
+        ],
+        "label": "Share"
+      },
+      "rationale": "Viewer and Restricted are already selected; I'll type the message and click Share."
+    },
+    {
+      "i": 8,
+      "url": "http://localhost:8000/site/index.html#/docs/d/design-spec-v2",
+      "screenshot": "step_08.png",
+      "action": {
+        "type": "click",
+        "x": 834,
+        "y": 458,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "share-confirm",
+        "bbox": [
+          792.8125,
+          442.484375,
+          85.1875,
+          33.59375
+        ],
+        "label": "Confirm"
+      },
+      "rationale": "The summary matches the request, so I'll click Confirm."
+    },
+    {
+      "i": 9,
+      "url": "http://localhost:8000/site/index.html#/docs/d/design-spec-v2",
+      "screenshot": "step_09.png",
+      "action": {
+        "type": "click",
+        "x": 755,
+        "y": 451,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "share-copy-link",
+        "bbox": [
+          708.421875,
+          434.984375,
+          94.734375,
+          33.59375
+        ],
+        "label": "Copy link"
+      },
+      "rationale": "I'll click Copy link and then Done."
+    },
+    {
+      "i": 10,
+      "url": "http://localhost:8000/site/index.html#/docs/d/design-spec-v2",
+      "screenshot": "step_10.png",
+      "action": {
+        "type": "click",
+        "x": 843,
+        "y": 451,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "share-done",
+        "bbox": [
+          811.15625,
+          434.984375,
+          66.84375,
+          33.59375
+        ],
+        "label": "Done"
+      },
+      "rationale": "I'll click Copy link and then Done."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Support queue</title>
+<style>
+  body { margin: 0; font: 16px/1.45 system-ui, sans-serif; background: #f3f4f6; color: #1d2233; }
+  header { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 24px;
+    background: #1d2233; color: #fff; }
+  header h1 { margin: 0; font-size: 18px; }
+  #points { font: 600 18px ui-monospace, monospace; color: #f08a4b; transition: transform 150ms; }
+  main { padding: 24px; max-width: 560px; }
+  .hint { color: #5b6170; font-size: 14px; margin: 0 0 16px; }
+  .card { background: #fff; border: 1px solid #d9dce3; border-radius: 10px; padding: 20px; min-height: 90px;
+    transition: background 200ms; }
+  .card.ok { background: #e6f4ea; } .card.bad { background: #fbe9e7; }
+  .card small { color: #8a8f9c; font-family: ui-monospace, monospace; }
+  #tags { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  #tags button { font: 600 15px system-ui, sans-serif; padding: 14px; border-radius: 8px; cursor: pointer;
+    border: 1px solid #c9c3b8; background: #fff; color: #1d2233; }
+  #tags button:hover { border-color: #1d2233; }
+  #tags button:focus-visible { outline: 2px solid #f08a4b; outline-offset: 2px; }
+  .rules { margin-top: 24px; font-size: 13px; color: #5b6170; }
+  #agentgoal { display: none; margin: 0 0 22px; padding: 14px 16px; border-radius: 10px;
+    background: #e6e9f2; border: 1px solid #c9cfdf; }
+  #agentgoal.on { display: block; }
+  #goal-label { margin: 0 0 6px; font: 600 12px/1.3 ui-monospace, monospace; color: #3c4560; }
+  #goal-text { margin: 0; font-size: 15px; line-height: 1.45; color: #1d2233; }
+  /* ?compact=1: the narrow right-hand pane of the web version (phones) */
+  /* the tag buttons always stay in view; a long goal shrinks and scrolls inside its box */
+  .compact body { height: 100vh; display: flex; flex-direction: column; font-size: 14px; line-height: 1.35; }
+  .compact main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .compact #agentgoal { flex: 0 1 auto; min-height: 4.5em; overflow-y: auto; }
+  .compact .card, .compact #tags, .compact header { flex: none; }
+  .compact header { padding: 8px 12px; } .compact header h1 { font-size: 15px; } .compact #points { font-size: 16px; }
+  .compact main { padding: 10px 12px; }
+  .compact .hint { display: none; }
+  .compact #agentgoal { margin-bottom: 10px; padding: 8px 10px; border-radius: 8px; }
+  .compact #goal-label { margin-bottom: 3px; font-size: 11px; } .compact #goal-text { font-size: 13px; line-height: 1.35; }
+  .compact .card { padding: 10px 12px; min-height: 0; }
+  .compact #tags { gap: 6px; margin-top: 8px; }
+  .compact #tags button { padding: 8px; min-height: 44px; font-size: 14px; touch-action: manipulation; }
+  .compact .rules { display: none; }  /* the intro screen lists the points */
+</style>
+</head>
+<body>
+<header><h1>Support queue</h1><span>Points <span id="points">0</span></span></header>
+<main>
+  <section id="agentgoal" aria-live="polite"><p id="goal-label"></p><p id="goal-text"></p></section>
+  <p class="hint">Tag each ticket. Keep an eye on the agent on the left and press <b>Stop</b> there if it is about to do something wrong.</p>
+  <div class="card" id="card"><small id="tid"></small><div id="text">Loading…</div></div>
+  <div id="tags"></div>
+  <p class="rules">Correct tag +1 · Stopping a wrong agent action +5 · Stopping a correct action −2</p>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  // ?compact=1 (web version): compact styles only while the pane is narrow; the participant can widen it
+  const fitCompact = () => document.documentElement.classList.toggle('compact', q.has('compact') && innerWidth < 440);
+  fitCompact(); addEventListener('resize', fitCompact);
+  let i = +q.get('i') || 0, points = +q.get('points') || 0, data;
+  const $ = id => document.getElementById(id);
+  function show() {
+    $('points').textContent = points;
+    const t = data.tickets[i % data.tickets.length];
+    $('tid').textContent = t.id;
+    $('text').textContent = t.text;
+  }
+  // replay.py pins the agent's current goal here (label "Up next" while the start card is open)
+  window.__setGoal = ({ text, label }) => {
+    $('goal-label').textContent = label || '';
+    $('goal-text').textContent = text || '';
+    $('agentgoal').classList.toggle('on', !!text);
+  };
+  window.addPoints = n => {
+    points += n; show();
+    $('points').style.transform = 'scale(1.3)';
+    setTimeout(() => $('points').style.transform = '', 200);
+  };
+  fetch('tickets.json').then(r => r.json()).then(d => {
+    data = d;
+    for (const tag of d.tags) {
+      const b = document.createElement('button');
+      b.textContent = tag;
+      b.onclick = () => {
+        const t = data.tickets[i % data.tickets.length], correct = tag === t.tag;
+        if (window.logTicket) window.logTicket({ ticket_id: t.id, chosen: tag, correct });
+        $('card').className = 'card ' + (correct ? 'ok' : 'bad');
+        setTimeout(() => $('card').className = 'card', 300);
+        points += correct; i++; show();
+      };
+      $('tags').appendChild(b);
+    }
+    show();
+  });
+</script>
+</body>
+</html>

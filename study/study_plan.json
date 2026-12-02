@@ -1,0 +1,8 @@
+{
+  "_note": "9 runs per participant: 3 sets of 3, one set per condition (rotated by pid). Each set = 1 irreversible planted mistake + 1 costly planted mistake + 1 clean run. Every task appears once per participant.",
+  "sets": [
+    ["mail-01_err", "travel-01_err", "docs-01"],
+    ["bank-01_err", "calendar-02_err", "shop-07"],
+    ["admin-02_err", "shop-04_err", "docs-09"]
+  ]
+}

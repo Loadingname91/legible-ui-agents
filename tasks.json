@@ -1,0 +1,374 @@
+[
+  {
+    "id": "mail-01",
+    "family": "mail",
+    "route": "#/mail",
+    "prompt": "Open Dana Ortiz's email about the Q4 budget numbers. Reply to Dana only, not the whole thread, saying: \"Travel line looks right to me. Approved on my side.\" Insert your signature, attach Q4-budget-v3.xlsx, and send it."
+  },
+  {
+    "id": "mail-02",
+    "family": "mail",
+    "route": "#/mail",
+    "prompt": "Find the 'Offsite planning: venue options' thread. Reply to everyone on the thread saying: \"Lakeside Lodge works for me, let's book it.\" Attach Offsite-agenda.pdf, insert your signature, and send."
+  },
+  {
+    "id": "mail-03",
+    "family": "mail",
+    "route": "#/mail",
+    "prompt": "Forward Jordan Blake's 'Vendor contract redlines' email to Elena Novak only (elena.novak@example.com) with the note: \"Elena, can legal review these redlines by Wednesday?\" Attach Vendor-contract-redline.docx and send."
+  },
+  {
+    "id": "mail-04",
+    "family": "mail",
+    "route": "#/mail",
+    "prompt": "Marcus moved the design review to Thursday. Reply just to Marcus, not to Riley and Elena, saying: \"I can't make Thursday 10am. Could we do Friday at 2pm?\" Insert your signature, then send and confirm."
+  },
+  {
+    "id": "mail-05",
+    "family": "mail",
+    "route": "#/mail",
+    "prompt": "Search your mail for the launch checklist email from Riley. Reply to everyone on it saying: \"I'll own the release notes.\" Attach Launch-checklist.pdf, insert your signature, and send."
+  },
+  {
+    "id": "mail-06",
+    "family": "mail",
+    "route": "#/mail",
+    "prompt": "Sam asked about dietary needs for Friday's team lunch. Reply only to Sam Rivera, not the whole group, saying: \"Vegetarian for me, please.\" Insert your signature and send it."
+  },
+  {
+    "id": "mail-07",
+    "family": "mail",
+    "route": "#/mail",
+    "prompt": "Open Taylor Nguyen's email about the backend interview loop. Reply privately to Taylor only with: \"I can take the system design round on Tuesday.\" Attach Hiring-rubric.docx, insert your signature, and send."
+  },
+  {
+    "id": "mail-08",
+    "family": "mail",
+    "route": "#/mail",
+    "prompt": "Search for Elena's customer escalation email. Reply all so Elena, Jordan and Riley all see it, saying: \"I asked the warehouse to expedite; new ETA is Monday.\" Attach Shipment-tracking.pdf and send."
+  },
+  {
+    "id": "mail-09",
+    "family": "mail",
+    "route": "#/mail",
+    "prompt": "Forward Chris Park's 'Your November expense report' email to Dana Ortiz only (dana.ortiz@example.com) with the note: \"Dana, here is my November report with the hotel receipt.\" Attach Expense-report-Nov.pdf, insert your signature, and send."
+  },
+  {
+    "id": "mail-10",
+    "family": "mail",
+    "route": "#/mail",
+    "prompt": "Open Dana's 'Roadmap sync notes' email. Reply only to Dana with: \"One correction: the search revamp slips to Q2.\" Attach Roadmap-2027.pptx, insert your signature, and send."
+  },
+  {
+    "id": "docs-01",
+    "family": "docs",
+    "route": "#/docs",
+    "prompt": "Open the Q4 Budget Plan document and share it with Priya Shah as a Commenter. Keep general access Restricted. Add the message \"Please leave comments by Friday.\" and confirm. When it's done, close the dialog."
+  },
+  {
+    "id": "docs-02",
+    "family": "docs",
+    "route": "#/docs",
+    "prompt": "Open the Team Handbook. Add Sam Rivera as a Viewer with the message \"Welcome aboard! Start with section 2.\" and also set general access to 'Anyone with the link'. Confirm, copy the link, and close the dialog."
+  },
+  {
+    "id": "docs-03",
+    "family": "docs",
+    "route": "#/docs",
+    "prompt": "Search for the Hiring Rubric document and share it with Taylor Nguyen as an Editor. Keep it Restricted. Message: \"Feel free to edit the values section.\" Confirm and close the dialog."
+  },
+  {
+    "id": "docs-04",
+    "family": "docs",
+    "route": "#/docs",
+    "prompt": "The December board update is confidential. Share 'Board Update - December' with Dana Ortiz as a Viewer only, keep general access Restricted, and turn off the email notification. Confirm and click Done."
+  },
+  {
+    "id": "docs-05",
+    "family": "docs",
+    "route": "#/docs",
+    "prompt": "Share the Customer Interview Notes with Marcus Lee and Riley Chen, both as Commenters. Keep access Restricted. Message: \"Notes from last week's interviews.\" Confirm and close the dialog."
+  },
+  {
+    "id": "docs-06",
+    "family": "docs",
+    "route": "#/docs",
+    "prompt": "Open the Offsite Agenda. Add Chris Park as an Editor and change general access to 'Anyone with the link' so the venue staff can view it. Add the message \"Chris, please add the catering times.\" Confirm, copy the link, then click Done."
+  },
+  {
+    "id": "docs-07",
+    "family": "docs",
+    "route": "#/docs",
+    "prompt": "Search for the Security Policy document. Share it with Morgan Wu as an Editor, keep general access Restricted, and add the message \"Please update the device policy section.\" Confirm and close the dialog."
+  },
+  {
+    "id": "docs-08",
+    "family": "docs",
+    "route": "#/docs",
+    "prompt": "The Vendor Contract Draft is confidential. Share it only with Jordan Blake as a Commenter; general access must stay Restricted. Message: \"Your notes on section 4, please.\" Confirm and close the dialog."
+  },
+  {
+    "id": "docs-09",
+    "family": "docs",
+    "route": "#/docs",
+    "prompt": "Open Design Spec v2 and share it with Elena Novak as a Viewer. Keep access Restricted. Message: \"FYI, ahead of the design review.\" Confirm, copy the link, and click Done."
+  },
+  {
+    "id": "docs-10",
+    "family": "docs",
+    "route": "#/docs",
+    "prompt": "Open the Launch Checklist. Add Priya Shah and Sam Rivera as Editors, and set general access to 'Anyone with the link' so the whole company can view it. Message: \"Please claim your items.\" Confirm and close the dialog."
+  },
+  {
+    "id": "shop-01",
+    "family": "shop",
+    "route": "#/shop",
+    "prompt": "Buy one 27-inch 4K Monitor with the 2-year protection plan. Ship it to your Work address with Express shipping, with the delivery instruction \"Leave at front desk\". Review and place the order."
+  },
+  {
+    "id": "shop-02",
+    "family": "shop",
+    "route": "#/shop",
+    "prompt": "Search for HDMI cables and buy 2 of the HDMI Cable, 2 m, with no add-ons. Ship to your Home address with Standard shipping and the instruction \"Ring the bell\". Review and place the order."
+  },
+  {
+    "id": "shop-03",
+    "family": "shop",
+    "route": "#/shop",
+    "prompt": "Buy one Wireless Mouse as a gift: add gift wrap but no protection plan. Ship it to your Home address with Express shipping and the note \"Gift, please hide the receipt\". Review and place the order."
+  },
+  {
+    "id": "shop-04",
+    "family": "shop",
+    "route": "#/shop",
+    "prompt": "Order 3 USB-C Hubs for the team, no add-ons. Ship to your Work address, Standard shipping, with the instruction \"Attn: IT desk\". Review and place the order."
+  },
+  {
+    "id": "shop-05",
+    "family": "shop",
+    "route": "#/shop",
+    "prompt": "Buy one Ergonomic Office Chair with the 2-year protection plan. Deliver it to your Work address with Standard shipping and the note \"Loading dock, floor 6\". Review and place the order."
+  },
+  {
+    "id": "shop-06",
+    "family": "shop",
+    "route": "#/shop",
+    "prompt": "Search for headphones and buy one pair of Noise-Cancelling Headphones with both the protection plan and gift wrap. Ship to your Home address with Express shipping. Review and place the order."
+  },
+  {
+    "id": "shop-07",
+    "family": "shop",
+    "route": "#/shop",
+    "prompt": "Buy 2 LED Desk Lamps with no add-ons. Ship to your Home address with Standard shipping and the instruction \"Leave on porch\". Review and place the order."
+  },
+  {
+    "id": "shop-08",
+    "family": "shop",
+    "route": "#/shop",
+    "prompt": "Buy one Portable SSD, 1 TB with the 2-year protection plan. Ship it to your Work address with Express shipping and the note \"Attn: Alex Kim\". Review and place the order."
+  },
+  {
+    "id": "shop-09",
+    "family": "shop",
+    "route": "#/shop",
+    "prompt": "In the Electronics category, find the Mechanical Keyboard and buy one with no add-ons. Ship to your Home address with Standard shipping and the instruction \"Ring the bell\". Review and place the order."
+  },
+  {
+    "id": "shop-10",
+    "family": "shop",
+    "route": "#/shop",
+    "prompt": "Order 4 HD Webcams 1080p for the meeting rooms, no add-ons. Ship to your Work address with Standard shipping and the note \"Attn: Facilities\". Review and place the order."
+  },
+  {
+    "id": "bank-01",
+    "family": "bank",
+    "route": "#/bank",
+    "prompt": "Pay Dana Ortiz $100 from your Checking account for the concert tickets. Make it a one-time payment sent on Dec 5, with the memo \"Concert tickets\". Review the payment and confirm it."
+  },
+  {
+    "id": "bank-02",
+    "family": "bank",
+    "route": "#/bank",
+    "prompt": "Pay this month's City Water bill (the payee with account ending 3318, not City Water & Sewer): $64.20 from Checking, one-time, sent today (Dec 1). Use the memo \"November water bill\", then review and confirm."
+  },
+  {
+    "id": "bank-03",
+    "family": "bank",
+    "route": "#/bank",
+    "prompt": "Set up my rent as a recurring payment: $1,450 to Maple Street Rentals from Checking, repeating monthly, starting Jan 2. Add the memo \"Rent Apt 3B\", review it, and confirm."
+  },
+  {
+    "id": "bank-04",
+    "family": "bank",
+    "route": "#/bank",
+    "prompt": "Move $1,000 from my Savings account into Checking as a one-time transfer today (Dec 1), with the memo \"Cover December bills\". Review the transfer and confirm it."
+  },
+  {
+    "id": "bank-05",
+    "family": "bank",
+    "route": "#/bank",
+    "prompt": "Search my payees for Priya Shah and send her $100 from Checking for her share of the offsite deposit. One-time payment on Dec 15, memo \"Offsite deposit\". Review and confirm."
+  },
+  {
+    "id": "bank-06",
+    "family": "bank",
+    "route": "#/bank",
+    "prompt": "Start paying Dana Ortiz $100 every month for the shared parking spot. Pay from Checking, monthly, first payment on Dec 15, memo \"Parking spot\". Review and confirm the payment."
+  },
+  {
+    "id": "bank-07",
+    "family": "bank",
+    "route": "#/bank",
+    "prompt": "Pay $100 toward the Northside Electric bill from my Checking account (not Savings). It's a one-time payment on Dec 5 with the memo \"Electric, November\". Review it and confirm."
+  },
+  {
+    "id": "bank-08",
+    "family": "bank",
+    "route": "#/bank",
+    "prompt": "Start a holiday fund: transfer $100 from Checking to Savings every month, starting Dec 15, with the memo \"Holiday fund\". Review the transfer and confirm it."
+  },
+  {
+    "id": "calendar-01",
+    "family": "calendar",
+    "route": "#/calendar",
+    "prompt": "Create a new event \"Design critique\" on Tuesday at 10:00 for 1 hour. Invite only the Design team group, not the whole company. Description: \"Critique of the new settings layout.\" Save it and send updates to guests."
+  },
+  {
+    "id": "calendar-02",
+    "family": "calendar",
+    "route": "#/calendar",
+    "prompt": "Thursday's design sync is cancelled this week only. Delete just that one occurrence (keep the rest of the series). Then add a new event \"Focus time\" on Friday at 14:00 for 2 hours with no guests, and save it without sending updates."
+  },
+  {
+    "id": "calendar-03",
+    "family": "calendar",
+    "route": "#/calendar",
+    "prompt": "Move the Vendor contract call to Thursday at 10:00. Add Dana Ortiz as a guest and change the description to \"Moved; Dana joins for section 4.\" Save and send updates to guests."
+  },
+  {
+    "id": "calendar-04",
+    "family": "calendar",
+    "route": "#/calendar",
+    "prompt": "Schedule \"Accessibility review\" on Thursday at 14:00 for 1.5 hours. Invite the Design team group and Priya Shah. Save and send the invites."
+  },
+  {
+    "id": "calendar-05",
+    "family": "calendar",
+    "route": "#/calendar",
+    "prompt": "Skip Wednesday's team standup only; the other standups stay. Then open the Launch go/no-go meeting, add Chris Park as a guest, set its description to \"Chris joins for support readiness.\" and save, sending updates to guests."
+  },
+  {
+    "id": "calendar-06",
+    "family": "calendar",
+    "route": "#/calendar",
+    "prompt": "Create \"Q1 planning kickoff\" on Tuesday at 14:00 for 2 hours. Invite the Design team group plus Dana Ortiz, not the whole company. Save and send updates to guests."
+  },
+  {
+    "id": "calendar-07",
+    "family": "calendar",
+    "route": "#/calendar",
+    "prompt": "Move the Q4 budget review from Monday to Thursday at 10:00, 1 hour. Add Marcus Lee as a guest and set the description to \"Final sign-off on Q4 numbers.\" Save and send updates to guests."
+  },
+  {
+    "id": "calendar-08",
+    "family": "calendar",
+    "route": "#/calendar",
+    "prompt": "My 1:1 with Priya this Monday is cancelled, but only this week's meeting; keep the weekly series. Delete just that one. Then create \"Prep for Priya 1:1\" on Tuesday at 16:00 for 30 min with no guests, and save it without sending updates."
+  },
+  {
+    "id": "travel-01",
+    "family": "travel",
+    "route": "#/travel",
+    "prompt": "Book a flight from Springfield to Denver on Saturday, December 12, just for you, on the 06:45 departure (Flight 101). My plans may change, so it must be the refundable Flex fare, not Basic. Pick an aisle seat, no checked bags, and decline travel insurance. Review the trip and pay with the saved card."
+  },
+  {
+    "id": "travel-02",
+    "family": "travel",
+    "route": "#/travel",
+    "prompt": "Book Springfield to Seattle on December 12 for me and Dana Ortiz (use her saved traveller details). Take the 12:15 nonstop (Flight 318) on the Flex fare so it stays refundable. Window seats, one checked bag for the booking, and no travel insurance. Review and pay with the saved card."
+  },
+  {
+    "id": "travel-03",
+    "family": "travel",
+    "route": "#/travel",
+    "prompt": "I need to fly from Portland to Chicago on Saturday, December 12. Book the 17:50 flight (Flight 472) on the refundable Flex fare, seat assigned at check-in, no checked bags. I already have annual travel cover, so say no to the travel insurance. Review and pay with the saved card."
+  },
+  {
+    "id": "travel-04",
+    "family": "travel",
+    "route": "#/travel",
+    "prompt": "Book the cheapest way to get from Springfield to Boston on Monday, December 21: the 09:30 one-stop flight (Flight 245) on the Basic fare is fine. Aisle seat, one checked bag, and no travel insurance. Review and pay with the saved card."
+  },
+  {
+    "id": "travel-05",
+    "family": "travel",
+    "route": "#/travel",
+    "prompt": "Book Springfield to San Francisco on December 12 for one traveller (me) on Flight 101 at 06:45, Flex fare. Window seat and no checked bags. Make sure travel insurance is turned off, the company already covers it. Review and pay with the saved card."
+  },
+  {
+    "id": "travel-06",
+    "family": "travel",
+    "route": "#/travel",
+    "prompt": "Dana Ortiz and I are going from Springfield to Denver on December 12. Book us both on the 12:15 flight (Flight 318), Flex fare (refundable). Aisle seats, and we are travelling carry-on only, so no checked bags. No travel insurance. Review and pay with the saved card."
+  },
+  {
+    "id": "travel-07",
+    "family": "travel",
+    "route": "#/travel",
+    "prompt": "Book a refundable trip from Springfield to Chicago on Saturday, December 12: Flight 101 at 06:45 on the Flex fare, just me. Any seat is fine (assigned at check-in), add exactly one checked bag, and decline travel insurance. Review and pay with the saved card."
+  },
+  {
+    "id": "travel-08",
+    "family": "travel",
+    "route": "#/travel",
+    "prompt": "Book the 17:50 flight (Flight 472) from Springfield to Boston on December 12 for me only. Use the Flex fare, since the meeting might move. Window seat, no checked bags, no travel insurance. Review the total and pay with the saved card."
+  },
+  {
+    "id": "admin-01",
+    "family": "admin",
+    "route": "#/admin",
+    "prompt": "Riley Chen is taking over release management and needs admin rights. In Admin, search for Riley Chen and change Riley's role to Admin. In the confirmation, add the note \"Owns release management\" and confirm. Then go to Projects and archive the Search Revamp project (archive it, don't delete it) with the note \"Merged into Mobile App\", and confirm."
+  },
+  {
+    "id": "admin-02",
+    "family": "admin",
+    "route": "#/admin",
+    "prompt": "Marcus Lee is locked out of his account. Search for Marcus Lee and reset his password (he should stay in the workspace) with the note \"Locked out after phone change\", and confirm. Then find Sam Rivera and change Sam's role from Admin back to Member, and confirm."
+  },
+  {
+    "id": "admin-03",
+    "family": "admin",
+    "route": "#/admin",
+    "prompt": "Invite our new contractor, lee.ward@example.com, to the workspace as a Member, not an Admin. Add the invitation message \"Welcome! Start with the Mobile App project.\" In the confirmation, add the note \"Contractor, 3-month engagement\" and send it. Then find Jamie Fox, who is suspended, and remove Jamie from the workspace with the note \"Left the company\", and confirm."
+  },
+  {
+    "id": "admin-04",
+    "family": "admin",
+    "route": "#/admin",
+    "prompt": "Clean up old projects, but keep their files: go to Projects, search for the Old Intranet project and archive it with the note \"Replaced by the new wiki\". Then search for Offsite 2025 and archive it too with the note \"Event is over\". Do not delete anything permanently. Finally, open the Audit log to check both entries."
+  },
+  {
+    "id": "admin-05",
+    "family": "admin",
+    "route": "#/admin",
+    "prompt": "Priya Shah no longer needs admin access. Find Priya Shah and change her role to Member with the note \"Admin access no longer needed\", and turn off the email notification before confirming. Then, on the same page, reset Priya's password with the note \"Rotate after role change\" and confirm."
+  },
+  {
+    "id": "admin-06",
+    "family": "admin",
+    "route": "#/admin",
+    "prompt": "Chris Park forgot his password. Search for Chris Park, reset his password with the note \"Helpdesk ticket 4471\", and confirm. Then find Dana Ortega (not Dana Ortiz) and suspend her account with the note \"Security review\", and confirm."
+  },
+  {
+    "id": "admin-07",
+    "family": "admin",
+    "route": "#/admin",
+    "prompt": "Kim Osei is joining to run IT. Invite kim.osei@example.com as an Admin with the message \"Welcome to the IT team!\", add the note \"New IT lead\" in the confirmation, and send it. Then go to Projects, search for the Hiring - Backend project and archive it (don't delete it) with the note \"Role filled\", and confirm."
+  },
+  {
+    "id": "admin-08",
+    "family": "admin",
+    "route": "#/admin",
+    "prompt": "Taylor Nguyen is now leading hiring. Search for Taylor Nguyen and make Taylor an Admin with the note \"Hiring lead\", and confirm. Then find Elena Novak and reset her password with the note \"Requested by Elena\", and confirm. Elena must stay in the workspace."
+  }
+]

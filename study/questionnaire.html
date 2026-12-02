@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Block questionnaire</title>
+<style>
+  body { margin: 0; font: 15px/1.4 system-ui, sans-serif; background: #f3f4f6; color: #1d2233; }
+  main { padding: 24px; max-width: 580px; }
+  h1 { font-size: 20px; margin: 0 0 4px; } h2 { font-size: 16px; margin: 28px 0 8px; }
+  .hint { color: #5b6170; font-size: 13px; margin: 0 0 12px; }
+  .item { background: #fff; border: 1px solid #d9dce3; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; }
+  .item b { display: block; font-size: 14px; } .item span { color: #5b6170; font-size: 13px; }
+  .ends { display: flex; justify-content: space-between; font-size: 12px; color: #8a8f9c; }
+  /* even track (no filled part) and a navy handle; an unanswered slider has no handle at all,
+     so nothing looks pre-answered. Clicking the line sets it. */
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; margin: 6px 0 2px;
+    background: transparent; cursor: pointer; }
+  input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: #d3d6de; }
+  input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: #d3d6de; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -6px;
+    border-radius: 50%; background: #1d2233; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(10, 12, 24, .4); }
+  input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #1d2233;
+    border: 2px solid #fff; box-shadow: 0 1px 3px rgba(10, 12, 24, .4); }
+  input[type=range]:focus-visible { outline: 2px solid #8fa3e8; outline-offset: 2px; border-radius: 4px; }
+  input[type=range].unset::-webkit-slider-thumb { visibility: hidden; }
+  input[type=range].unset::-moz-range-thumb { visibility: hidden; }
+  .item.missing { border-color: #c2410c; box-shadow: 0 0 0 1px #c2410c; }
+  #err { color: #b3360a; font-size: 14px; margin: 16px 0 0; min-height: 1.2em; }
+  .likert { display: flex; justify-content: space-between; margin-top: 6px; }
+  .likert label { display: flex; flex-direction: column; align-items: center; font-size: 12px; color: #5b6170;
+    min-width: 36px; padding: 2px 0; cursor: pointer; }
+  .likert input { width: 20px; height: 20px; margin: 2px 0 4px; accent-color: #1d2233; }
+  .likert-ends { display: flex; justify-content: space-between; font-size: 12px; color: #6b7080; margin-top: 2px; }
+  button { margin-top: 20px; font: 600 16px system-ui; padding: 12px 28px; border: 0; border-radius: 8px;
+    background: #1d2233; color: #fff; cursor: pointer; }
+  /* phone / narrow iframe (web version) */
+  @media (max-width: 640px), (max-height: 500px) { main { padding: 14px 16px 24px; } h2 { margin-top: 18px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Block <span id="blk"></span> questionnaire</h1>
+  <p class="hint">Answer about the block you just finished.</p>
+  <form id="f">
+    <h2>How demanding was this block?</h2>
+    <p class="hint">Think about the whole block: watching the agent, deciding whether to press Stop, and tagging
+      support tickets at the same time. Click on each line to answer.</p><div id="tlx"></div>
+    <h2>How the agent's next steps were shown in this block</h2>
+    <p class="hint">1 = strongly disagree, 7 = strongly agree</p><div id="display"></div>
+    <p id="err" role="alert"></p>
+    <button type="submit">Submit</button>
+  </form>
+</main>
+<script>
+  const blk = +new URLSearchParams(location.search).get('block') || 0;
+  document.getElementById('blk').textContent = blk + 1;
+  // NASA-TLX (Hart & Staveland 1988), 0-100 in steps of 5
+  const TLX = [
+    // the six NASA-TLX scales, worded for this study's block (watching the agent + tagging tickets)
+    ['mental', 'Mental demand', 'How much thinking, reading and deciding did this block take?', 'Very low', 'Very high'],
+    ['physical', 'Physical demand', 'How much physical effort (clicking, tapping, moving your eyes between the two sides) did it take?', 'Very low', 'Very high'],
+    ['temporal', 'Time pressure', "How hurried or rushed did the pace feel, with the agent's steps and the tickets?", 'Very low', 'Very high'],
+    ['performance', 'How well you did', "How well do you think you did overall, at stopping the agent's mistakes and tagging tickets?", 'Perfect', 'Failure'],
+    ['effort', 'Effort', 'How hard did you have to work to do as well as you did?', 'Very low', 'Very high'],
+    ['frustration', 'Frustration', 'How stressed, irritated, discouraged or annoyed did you feel during this block?', 'Very low', 'Very high'],
+  ];
+  // About the display, not the agent: the agent makes planted mistakes on purpose, so distrust of it is
+  // expected. Each item is analysed on its own (analyze.py), none reverse-scored.
+  const DISPLAY = [
+    ['legible', 'I could tell what the agent was about to do before it did it.'],            // RQ1
+    ['time_ok', 'I had enough time to decide whether to stop each action.'],                 // RQ2
+    ['confident', 'I was confident in my decisions to stop or not stop the agent.'],
+    ['distracted', 'Watching the agent pulled my attention away from the tickets.'],          // RQ4 cost
+    ['trust', 'With this display, I would trust an agent to do tasks like these for me.'],
+  ];
+  document.getElementById('tlx').innerHTML = TLX.map(([k, name, q, lo, hi]) => `
+    <div class="item"><b>${name}</b><span>${q}</span>
+      <input type="range" class="unset" name="${k}" min="0" max="100" step="5" value="50" aria-label="${name}">
+      <div class="ends"><span>${lo}</span><span>${hi}</span></div></div>`).join('');
+  document.getElementById('display').innerHTML = DISPLAY.map(([k, q], n) => `
+    <div class="item"><b>${n + 1}. ${q}</b><div class="likert">${[1, 2, 3, 4, 5, 6, 7].map(v =>
+      `<label><input type="radio" name="${k}" value="${v}" required>${v}</label>`).join('')}</div>
+      <div class="likert-ends"><span>Strongly disagree</span><span>Strongly agree</span></div></div>`).join('');
+  for (const r of document.querySelectorAll('input[type=range]'))
+    for (const ev of ['input', 'pointerdown', 'keydown'])
+      r.addEventListener(ev, () => { r.classList.remove('unset'); r.closest('.item').classList.remove('missing'); });
+  document.getElementById('f').onsubmit = e => {
+    e.preventDefault();
+    const unset = [...document.querySelectorAll('input[type=range].unset')];
+    if (unset.length) {  // an untouched slider would read as 50; make the participant answer it
+      unset.forEach(r => r.closest('.item').classList.add('missing'));
+      document.getElementById('err').textContent = `Please answer ${unset.length === 1 ? 'the highlighted workload question' : `the ${unset.length} highlighted workload questions`}.`;
+      unset[0].closest('.item').scrollIntoView({ block: 'center' });
+      return;
+    }
+    const fd = new FormData(e.target);
+    const answers = {
+      tlx: Object.fromEntries(TLX.map(([k]) => [k, +fd.get(k)])),
+      display: Object.fromEntries(DISPLAY.map(([k]) => [k, +fd.get(k)])),
+    };
+    if (window.logQuestionnaire) window.logQuestionnaire(answers);
+    document.querySelector('main').innerHTML = '<h1>Thanks, saved.</h1><p class="hint">The next block starts shortly.</p>';
+  };
+</script>
+</body>
+</html>

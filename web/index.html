@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watching an AI agent</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; overflow: clip; }
+  body { font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1d2233; background: #1d2233;
+    -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+
+  /* study layout: the agent's screen (stage) on the left, the support queue on the right */
+  #app { display: flex; height: 100vh; height: 100dvh; }
+  #pane { flex: 1; min-width: 0; display: grid; place-items: center; overflow: clip;
+    position: relative; z-index: 1; isolation: isolate; }
+  #stage { position: relative; overflow: clip; }  /* a bar for Stop (study.js BAR), then the site */
+  #site { position: absolute; left: 0; width: 1280px; height: 800px; border: 0;
+    transform-origin: 0 0; pointer-events: none; background: #fff; }
+  #side { flex: none; width: 380px; height: 100%; border: 0; background: #f3f4f6; }
+  /* draggable divider between the agent's screen and the support queue (width set by study.js) */
+  #divider { flex: none; width: 14px; margin: 0 -4px; z-index: 2; cursor: col-resize; touch-action: none;
+    display: grid; place-items: center; background: transparent; }
+  #divider::before { content: ""; width: 4px; height: 44px; border-radius: 2px; background: #5b6278;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .08); transition: background 120ms, height 120ms; }
+  @media (hover: hover) { #divider:hover::before { background: #8fa3e8; height: 64px; } }
+  #divider:focus-visible { outline: none; } #divider:focus-visible::before { background: #8fa3e8; height: 64px; }
+  body.dragging iframe { pointer-events: none !important; }
+  body.dragging { cursor: col-resize; user-select: none; }
+
+  /* questionnaire after each block */
+  #modal { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 24px;
+    background: rgba(17, 20, 33, .58); }
+  #modal iframe { width: min(640px, 100%); height: min(860px, 100%); border: 0; border-radius: 12px;
+    background: #f3f4f6; box-shadow: 0 18px 48px rgba(10, 12, 24, .35); }
+  @media (max-width: 700px), (max-height: 500px) { #modal { padding: 0; } #modal iframe { border-radius: 0; } }
+
+  /* intro, messages, end */
+  #screen { position: fixed; inset: 0; z-index: 20; overflow-y: auto; background: #f3f4f6; }
+  .sheet { max-width: 640px; margin: 0 auto; padding: 48px 24px 56px; }
+  .eyebrow { margin: 0 0 6px; font: 600 13px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; color: #5b6170;
+    letter-spacing: .02em; }
+  h1 { margin: 0 0 14px; font-size: 28px; line-height: 1.2; letter-spacing: -.015em; }
+  h2 { margin: 28px 0 10px; font-size: 17px; }
+  p { margin: 0 0 12px; }
+  .lead { font-size: 17px; color: #3c4252; }
+  ol { margin: 0; padding-left: 22px; } li { margin-bottom: 8px; } li::marker { color: #5b6170; font-weight: 600; }
+  .stopchip { display: inline-block; padding: 0 8px; border-radius: 4px; background: #1d2233; color: #fff;
+    font-weight: 600; font-size: 14px; }
+  .points { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
+  .points li { margin: 0; padding: 6px 10px; border-radius: 6px; background: #fff; border: 1px solid #d9dce3;
+    font-size: 14px; }
+  .points b { font-variant-numeric: tabular-nums; }
+  .consent { margin-top: 28px; padding: 14px 16px; border-radius: 10px; background: #e6e9f2; border: 1px solid #c9cfdf;
+    font-size: 15px; }
+  .consent p:last-child { margin: 0; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 24px; }
+  button { font: 600 16px/1 system-ui, sans-serif; min-height: 48px; padding: 0 28px; border-radius: 8px; border: 0;
+    background: #1d2233; color: #fff; cursor: pointer; touch-action: manipulation;
+    box-shadow: 0 2px 6px rgba(10, 12, 24, .25); }
+  button.quiet { background: #fff; color: #1d2233; border: 1px solid #c9cfdf; box-shadow: none; }
+  @media (hover: hover) { button:hover { background: #2c3350; } button.quiet:hover { background: #e6e9f2; } }
+  button:focus-visible { outline: 3px solid #8fa3e8; outline-offset: 3px; }
+  button:disabled { opacity: .6; cursor: progress; }
+  .note { margin: 0; color: #5b6170; font-size: 14px; }
+  .note.err { color: #b3360a; }
+  @media (max-height: 500px) {
+    .sheet { padding: 24px 20px 32px; } h1 { font-size: 22px; } .lead { font-size: 16px; } h2 { margin-top: 20px; }
+  }
+
+  /* portrait phones: ask for landscape (blocks before the start, pauses the session after) */
+  #rotate { display: none; position: fixed; inset: 0; z-index: 30; place-content: center; gap: 14px; padding: 32px;
+    text-align: center; background: #1d2233; color: #fff; }
+  #rotate svg { margin: 0 auto; }
+  #rotate p { margin: 0; color: #c9cfdf; }
+  @media (orientation: portrait) and (max-width: 899px) { #rotate { display: grid; } }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="pane"><div id="stage"><iframe id="site" title="The agent's website" tabindex="-1"></iframe></div></div>
+  <div id="divider" role="separator" aria-orientation="vertical" aria-label="Drag to resize the support queue"
+    tabindex="0" title="Drag to resize"></div>
+  <iframe id="side" title="Support queue"></iframe>
+</div>
+<div id="modal" hidden><iframe id="q" title="Questionnaire"></iframe></div>
+
+<div id="screen">
+  <main class="sheet" id="intro" hidden>
+    <p class="eyebrow">Research study · about 15 minutes</p>
+    <h1>Watching an AI agent at work</h1>
+    <p class="lead">We are testing different ways for an AI agent to show what it is about to do, so that a person
+      can stop it before it makes a mistake. We are testing the displays, not you.</p>
+
+    <h2>How it works</h2>
+    <ol>
+      <li>You'll watch an AI agent do <span id="ntasks">9</span> everyday tasks on a test website: answering email,
+        paying a bill, booking a flight and so on. Before each task, a card shows the agent's goal. Read it,
+        then press <b>Start</b>.</li>
+      <li>The agent sometimes makes mistakes. Press <span class="stopchip">Stop</span>, top right of the agent's
+        screen, if it is about to do something that doesn't fit the goal. Before every action you get a few
+        seconds' warning showing what it will do. Stopping ends that task.</li>
+      <li>Meanwhile, sort the support tickets on the right into Billing, Technical, Account or Shipping.</li>
+      <li>There are three short blocks. The way the agent shows its next step changes between blocks, and the
+        start card tells you how. After each block there's a short questionnaire.</li>
+    </ol>
+    <h2>Points</h2>
+    <ul class="points">
+      <li>Correct ticket tag <b>+1</b></li>
+      <li>Stopping a real mistake <b id="pt-int">+5</b></li>
+      <li>Stopping an action that was fine <b id="pt-fs">−2</b></li>
+    </ul>
+
+    <div class="consent">
+      <p>Taking part is voluntary. We collect no names, emails or other identifying data: only your clicks, timings
+        and questionnaire answers, linked to the number in your link. You can stop at any time by closing this page.</p>
+      <p>On a phone, hold it sideways. Pressing Start means you agree to take part.</p>
+    </div>
+    <div class="actions">
+      <button id="go" type="button">Start</button>
+      <p class="note" id="go-note" role="status"></p>
+    </div>
+  </main>
+
+  <main class="sheet" id="msg" hidden>
+    <h1 id="msg-h"></h1>
+    <p class="lead" id="msg-p"></p>
+    <div class="actions" id="msg-actions" hidden>
+      <button id="dl" type="button">Download results</button>
+      <button id="retry" type="button" class="quiet">Try uploading again</button>
+    </div>
+  </main>
+</div>
+
+<div id="rotate" role="alert">
+  <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="#f3f4f6" stroke-width="2.5" aria-hidden="true">
+    <rect x="17" y="6" width="22" height="38" rx="4"/><path d="M8 40a20 20 0 0 0 20 12M24 52h4v-4" stroke-linecap="round"/>
+  </svg>
+  <h1>Rotate your phone to landscape</h1>
+  <p>The study needs the wider screen. It pauses until you turn your phone sideways.</p>
+</div>
+
+<script>window.__legibleStage = document.getElementById('stage');</script>
+<script src="overlay.js"></script>
+<script src="config.js"></script>
+<script src="log.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

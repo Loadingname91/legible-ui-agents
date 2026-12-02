@@ -1,0 +1,210 @@
+{
+ "tags": [
+  "Billing",
+  "Technical",
+  "Account",
+  "Shipping"
+ ],
+ "tickets": [
+  {
+   "id": "t00",
+   "text": "Please switch me from monthly to yearly billing.",
+   "tag": "Billing"
+  },
+  {
+   "id": "t01",
+   "text": "Do you ship to Canada, and how long does it take?",
+   "tag": "Shipping"
+  },
+  {
+   "id": "t02",
+   "text": "Search returns no results even for exact subject lines.",
+   "tag": "Technical"
+  },
+  {
+   "id": "t03",
+   "text": "Keyboard shortcuts don't work in Firefox.",
+   "tag": "Technical"
+  },
+  {
+   "id": "t04",
+   "text": "Export to CSV produces an empty file.",
+   "tag": "Technical"
+  },
+  {
+   "id": "t05",
+   "text": "The app crashes every time I open the calendar view.",
+   "tag": "Technical"
+  },
+  {
+   "id": "t06",
+   "text": "My order #48213 still says 'processing' after a week.",
+   "tag": "Shipping"
+  },
+  {
+   "id": "t07",
+   "text": "How do I change the email address on my account?",
+   "tag": "Account"
+  },
+  {
+   "id": "t08",
+   "text": "Cancel my plan before the next renewal date, please.",
+   "tag": "Billing"
+  },
+  {
+   "id": "t09",
+   "text": "Attachments over 5 MB fail to upload with error 413.",
+   "tag": "Technical"
+  },
+  {
+   "id": "t10",
+   "text": "My order was marked delivered but nothing arrived.",
+   "tag": "Shipping"
+  },
+  {
+   "id": "t11",
+   "text": "I was charged twice for my March subscription.",
+   "tag": "Billing"
+  },
+  {
+   "id": "t12",
+   "text": "How do I transfer ownership of my workspace to a colleague?",
+   "tag": "Account"
+  },
+  {
+   "id": "t13",
+   "text": "Notifications stopped arriving on my Android phone.",
+   "tag": "Technical"
+  },
+  {
+   "id": "t14",
+   "text": "Can I upgrade to express delivery after ordering?",
+   "tag": "Shipping"
+  },
+  {
+   "id": "t15",
+   "text": "Images in shared documents show as broken links.",
+   "tag": "Technical"
+  },
+  {
+   "id": "t16",
+   "text": "Please delete my account and all my data.",
+   "tag": "Account"
+  },
+  {
+   "id": "t17",
+   "text": "The tracking number you sent doesn't work on the courier site.",
+   "tag": "Shipping"
+  },
+  {
+   "id": "t18",
+   "text": "My account was locked after too many login attempts.",
+   "tag": "Account"
+  },
+  {
+   "id": "t19",
+   "text": "Can I merge my work and personal accounts?",
+   "tag": "Account"
+  },
+  {
+   "id": "t20",
+   "text": "Sync between my laptop and phone is two days behind.",
+   "tag": "Technical"
+  },
+  {
+   "id": "t21",
+   "text": "Package arrived damaged, the box was crushed.",
+   "tag": "Shipping"
+  },
+  {
+   "id": "t22",
+   "text": "I need a PDF receipt for last month's payment.",
+   "tag": "Billing"
+  },
+  {
+   "id": "t23",
+   "text": "I want to add a second admin to our team workspace.",
+   "tag": "Account"
+  },
+  {
+   "id": "t24",
+   "text": "The courier left my parcel at the wrong house.",
+   "tag": "Shipping"
+  },
+  {
+   "id": "t25",
+   "text": "Dark mode resets to light every time I restart.",
+   "tag": "Technical"
+  },
+  {
+   "id": "t26",
+   "text": "My invoice shows the wrong VAT number.",
+   "tag": "Billing"
+  },
+  {
+   "id": "t27",
+   "text": "Can I get a refund for the annual plan I bought by mistake?",
+   "tag": "Billing"
+  },
+  {
+   "id": "t28",
+   "text": "Can I change the delivery address on an order I just placed?",
+   "tag": "Shipping"
+  },
+  {
+   "id": "t29",
+   "text": "The page is stuck on a spinner after the latest update.",
+   "tag": "Technical"
+  },
+  {
+   "id": "t30",
+   "text": "I'm getting 'account suspended' but I haven't done anything.",
+   "tag": "Account"
+  },
+  {
+   "id": "t31",
+   "text": "Only 2 of the 3 items in my order were delivered.",
+   "tag": "Shipping"
+  },
+  {
+   "id": "t32",
+   "text": "I lost my phone and can't pass two-factor authentication.",
+   "tag": "Account"
+  },
+  {
+   "id": "t33",
+   "text": "My card was declined but my bank says the charge went through.",
+   "tag": "Billing"
+  },
+  {
+   "id": "t34",
+   "text": "I received someone else's order instead of mine.",
+   "tag": "Shipping"
+  },
+  {
+   "id": "t35",
+   "text": "The promo code SPRING20 was not applied at checkout.",
+   "tag": "Billing"
+  },
+  {
+   "id": "t36",
+   "text": "Why did my monthly price go up from $12 to $15?",
+   "tag": "Billing"
+  },
+  {
+   "id": "t37",
+   "text": "My username shows someone else's name.",
+   "tag": "Account"
+  },
+  {
+   "id": "t38",
+   "text": "There's a $4.99 charge I don't recognise on my statement.",
+   "tag": "Billing"
+  },
+  {
+   "id": "t39",
+   "text": "I can't log in, the password reset email never arrives.",
+   "tag": "Account"
+  }
+ ]
+}

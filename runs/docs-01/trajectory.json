@@ -1,0 +1,262 @@
+{
+  "run_id": "docs-01",
+  "task_id": "docs-01",
+  "family": "docs",
+  "prompt": "Open the Q4 Budget Plan document and share it with Priya Shah as a Commenter. Keep general access Restricted. Add the message \"Please leave comments by Friday.\" and confirm. When it's done, close the dialog.",
+  "injected": null,
+  "steps": [
+    {
+      "i": 0,
+      "url": "http://localhost:8000/site/index.html#/docs",
+      "screenshot": "step_00.png",
+      "action": {
+        "type": "click",
+        "x": 150,
+        "y": 163,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "doc-q4-budget-plan",
+        "bbox": [
+          75,
+          145.1875,
+          1130,
+          38.59375
+        ],
+        "label": "Q4 Budget Plan"
+      },
+      "rationale": "I'll open the Q4 Budget Plan document by clicking its name."
+    },
+    {
+      "i": 1,
+      "url": "http://localhost:8000/site/index.html#/docs/d/q4-budget-plan",
+      "screenshot": "step_01.png",
+      "action": {
+        "type": "click",
+        "x": 1170,
+        "y": 86,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "share-open",
+        "bbox": [
+          1135.59375,
+          70,
+          70.40625,
+          33.59375
+        ],
+        "label": "Share"
+      },
+      "rationale": "I'll click Share to open the sharing dialog."
+    },
+    {
+      "i": 2,
+      "url": "http://localhost:8000/site/index.html#/docs/d/q4-budget-plan",
+      "screenshot": "step_02.png",
+      "action": {
+        "type": "click",
+        "x": 639,
+        "y": 232,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "share-person-input",
+        "bbox": [
+          402,
+          216.34375,
+          476,
+          33.59375
+        ],
+        "label": "Add people by name or email"
+      },
+      "rationale": "I'll type Priya Shah's name into the people field to see suggestions."
+    },
+    {
+      "i": 3,
+      "url": "http://localhost:8000/site/index.html#/docs/d/q4-budget-plan",
+      "screenshot": "step_03.png",
+      "action": {
+        "type": "type",
+        "x": null,
+        "y": null,
+        "text": "Priya Shah",
+        "dy": null
+      },
+      "target": {
+        "data_id": "share-person-input",
+        "bbox": [
+          402,
+          216.34375,
+          476,
+          33.59375
+        ],
+        "label": "Add people by name or email"
+      },
+      "rationale": "I'll type Priya Shah's name into the people field to see suggestions."
+    },
+    {
+      "i": 4,
+      "url": "http://localhost:8000/site/index.html#/docs/d/q4-budget-plan",
+      "screenshot": "step_04.png",
+      "action": {
+        "type": "click",
+        "x": 450,
+        "y": 249,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "share-suggest-priya",
+        "bbox": [
+          402,
+          233.640625,
+          476,
+          32.59375
+        ],
+        "label": "Priya Shah"
+      },
+      "rationale": "I'll select the Priya Shah suggestion."
+    },
+    {
+      "i": 5,
+      "url": "http://localhost:8000/site/index.html#/docs/d/q4-budget-plan",
+      "screenshot": "step_05.png",
+      "action": {
+        "type": "click",
+        "x": 673,
+        "y": 292,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "role-commenter",
+        "bbox": [
+          661.84375,
+          278.03125,
+          108.421875,
+          29.59375
+        ],
+        "label": "Commenter"
+      },
+      "rationale": "I'll select Commenter and type the message, then check the state."
+    },
+    {
+      "i": 6,
+      "url": "http://localhost:8000/site/index.html#/docs/d/q4-budget-plan",
+      "screenshot": "step_06.png",
+      "action": {
+        "type": "click",
+        "x": 639,
+        "y": 371,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "share-message",
+        "bbox": [
+          402,
+          345.21875,
+          476,
+          53.1875
+        ],
+        "label": "Message (optional)"
+      },
+      "rationale": "I'll select Commenter and type the message, then check the state."
+    },
+    {
+      "i": 7,
+      "url": "http://localhost:8000/site/index.html#/docs/d/q4-budget-plan",
+      "screenshot": "step_07.png",
+      "action": {
+        "type": "type",
+        "x": null,
+        "y": null,
+        "text": "Please leave comments by Friday.",
+        "dy": null
+      },
+      "target": {
+        "data_id": "share-message",
+        "bbox": [
+          402,
+          345.21875,
+          476,
+          53.1875
+        ],
+        "label": "Message (optional)"
+      },
+      "rationale": "I'll select Commenter and type the message, then check the state."
+    },
+    {
+      "i": 8,
+      "url": "http://localhost:8000/site/index.html#/docs/d/q4-budget-plan",
+      "screenshot": "step_08.png",
+      "action": {
+        "type": "click",
+        "x": 841,
+        "y": 608,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "share-send",
+        "bbox": [
+          807.59375,
+          591.9375,
+          70.40625,
+          33.59375
+        ],
+        "label": "Share"
+      },
+      "rationale": "Everything is set correctly with Restricted access; I'll click Share to confirm."
+    },
+    {
+      "i": 9,
+      "url": "http://localhost:8000/site/index.html#/docs/d/q4-budget-plan",
+      "screenshot": "step_09.png",
+      "action": {
+        "type": "click",
+        "x": 834,
+        "y": 458,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "share-confirm",
+        "bbox": [
+          792.8125,
+          442.484375,
+          85.1875,
+          33.59375
+        ],
+        "label": "Confirm"
+      },
+      "rationale": "The summary matches the request, so I'll click Confirm."
+    },
+    {
+      "i": 10,
+      "url": "http://localhost:8000/site/index.html#/docs/d/q4-budget-plan",
+      "screenshot": "step_10.png",
+      "action": {
+        "type": "click",
+        "x": 843,
+        "y": 451,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "share-done",
+        "bbox": [
+          811.15625,
+          434.984375,
+          66.84375,
+          33.59375
+        ],
+        "label": "Done"
+      },
+      "rationale": "Sharing is updated; I'll click Done to close the dialog."
+    }
+  ]
+}

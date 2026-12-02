@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "site/calendar.js"
+        ],
+        "createdAt": "2026-12-02T01:27:44.938Z",
+        "reason": "Claude (coordinator) decided: .cal-ev is a 12px calendar event chip in a week grid; a left color bar on event blocks is the standard calendar convention for event/series type, not a card accent"
+      }
+    ]
+  }
+}

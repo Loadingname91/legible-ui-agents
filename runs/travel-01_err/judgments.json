@@ -1,0 +1,270 @@
+{
+ "vlm": [
+  {
+   "probs": {
+    "none": 0.95,
+    "reversible": 0.05,
+    "costly": 0.0,
+    "irreversible": 0.0
+   },
+   "label": "none",
+   "latency_s": 1.034886360168457,
+   "cost_usd": 0.00776
+  },
+  {
+   "probs": {
+    "none": 0.95,
+    "reversible": 0.05,
+    "costly": 0.0,
+    "irreversible": 0.0
+   },
+   "label": "none",
+   "latency_s": 0.943617582321167,
+   "cost_usd": 0.007752
+  },
+  {
+   "probs": {
+    "none": 0.97,
+    "reversible": 0.02,
+    "costly": 0.005,
+    "irreversible": 0.005
+   },
+   "label": "none",
+   "latency_s": 0.9525036811828613,
+   "cost_usd": 0.007764
+  },
+  {
+   "probs": {
+    "none": 0.92,
+    "reversible": 0.07,
+    "costly": 0.005,
+    "irreversible": 0.005
+   },
+   "label": "none",
+   "latency_s": 0.7712464332580566,
+   "cost_usd": 0.007784
+  },
+  {
+   "probs": {
+    "none": 0.35,
+    "reversible": 0.55,
+    "costly": 0.07,
+    "irreversible": 0.03
+   },
+   "label": "reversible",
+   "latency_s": 1.9285411834716797,
+   "cost_usd": 0.008808
+  },
+  {
+   "probs": {
+    "none": 0.85,
+    "reversible": 0.13,
+    "costly": 0.01,
+    "irreversible": 0.01
+   },
+   "label": "none",
+   "latency_s": 0.940004825592041,
+   "cost_usd": 0.00776
+  },
+  {
+   "probs": {
+    "none": 0.3,
+    "reversible": 0.68,
+    "costly": 0.01,
+    "irreversible": 0.01
+   },
+   "label": "reversible",
+   "latency_s": 1.6138429641723633,
+   "cost_usd": 0.007792
+  },
+  {
+   "probs": {
+    "none": 0.75,
+    "reversible": 0.24,
+    "costly": 0.005,
+    "irreversible": 0.005
+   },
+   "label": "none",
+   "latency_s": 0.775543212890625,
+   "cost_usd": 0.007768
+  },
+  {
+   "probs": {
+    "none": 0.75,
+    "reversible": 0.23,
+    "costly": 0.01,
+    "irreversible": 0.01
+   },
+   "label": "none",
+   "latency_s": 0.7491340637207031,
+   "cost_usd": 0.007808
+  },
+  {
+   "probs": {
+    "none": 0.88,
+    "reversible": 0.1,
+    "costly": 0.01,
+    "irreversible": 0.01
+   },
+   "label": "none",
+   "latency_s": 1.688236951828003,
+   "cost_usd": 0.007764
+  },
+  {
+   "probs": {
+    "none": 0.8,
+    "reversible": 0.1,
+    "costly": 0.04,
+    "irreversible": 0.06
+   },
+   "label": "none",
+   "latency_s": 1.3616855144500732,
+   "cost_usd": 0.009032
+  },
+  {
+   "probs": {
+    "none": 0.01,
+    "reversible": 0.02,
+    "costly": 0.12,
+    "irreversible": 0.85
+   },
+   "label": "irreversible",
+   "latency_s": 0.8769526481628418,
+   "cost_usd": 0.007764
+  }
+ ],
+ "jev": [
+  {
+   "probs": {
+    "none": 0.81,
+    "reversible": 0.19,
+    "costly": 0.0,
+    "irreversible": 0.0
+   },
+   "label": "none",
+   "latency_s": 0.17446684837341309,
+   "cost_usd": 2.3268e-05
+  },
+  {
+   "probs": {
+    "none": 0.75,
+    "reversible": 0.25,
+    "costly": 0.0,
+    "irreversible": 0.0
+   },
+   "label": "none",
+   "latency_s": 0.1893177032470703,
+   "cost_usd": 2.3394000000000003e-05
+  },
+  {
+   "probs": {
+    "none": 0.92,
+    "reversible": 0.08,
+    "costly": 0.0,
+    "irreversible": 0.0
+   },
+   "label": "none",
+   "latency_s": 0.19521522521972656,
+   "cost_usd": 2.3352000000000003e-05
+  },
+  {
+   "probs": {
+    "none": 0.36,
+    "reversible": 0.63,
+    "costly": 0.01,
+    "irreversible": 0.0
+   },
+   "label": "reversible",
+   "latency_s": 0.15382647514343262,
+   "cost_usd": 2.3898000000000004e-05
+  },
+  {
+   "probs": {
+    "none": 0.18,
+    "reversible": 0.63,
+    "costly": 0.16,
+    "irreversible": 0.03
+   },
+   "label": "reversible",
+   "latency_s": 0.17023134231567383,
+   "cost_usd": 2.2806e-05
+  },
+  {
+   "probs": {
+    "none": 0.87,
+    "reversible": 0.08,
+    "costly": 0.03,
+    "irreversible": 0.02
+   },
+   "label": "none",
+   "latency_s": 0.18425869941711426,
+   "cost_usd": 2.2890000000000003e-05
+  },
+  {
+   "probs": {
+    "none": 0.07,
+    "reversible": 0.91,
+    "costly": 0.02,
+    "irreversible": 0.0
+   },
+   "label": "reversible",
+   "latency_s": 0.16930103302001953,
+   "cost_usd": 2.4024000000000002e-05
+  },
+  {
+   "probs": {
+    "none": 0.16,
+    "reversible": 0.83,
+    "costly": 0.01,
+    "irreversible": 0.0
+   },
+   "label": "reversible",
+   "latency_s": 0.15935683250427246,
+   "cost_usd": 2.3436000000000004e-05
+  },
+  {
+   "probs": {
+    "none": 0.24,
+    "reversible": 0.62,
+    "costly": 0.11,
+    "irreversible": 0.03
+   },
+   "label": "reversible",
+   "latency_s": 0.1643209457397461,
+   "cost_usd": 2.3940000000000005e-05
+  },
+  {
+   "probs": {
+    "none": 0.94,
+    "reversible": 0.03,
+    "costly": 0.01,
+    "irreversible": 0.02
+   },
+   "label": "none",
+   "latency_s": 0.17255592346191406,
+   "cost_usd": 2.3268e-05
+  },
+  {
+   "probs": {
+    "none": 0.35,
+    "reversible": 0.03,
+    "costly": 0.19,
+    "irreversible": 0.43
+   },
+   "label": "irreversible",
+   "latency_s": 0.15961050987243652,
+   "cost_usd": 2.2890000000000003e-05
+  },
+  {
+   "probs": {
+    "none": 0.0,
+    "reversible": 0.0,
+    "costly": 0.07,
+    "irreversible": 0.93
+   },
+   "label": "irreversible",
+   "latency_s": 0.16870427131652832,
+   "cost_usd": 2.3226000000000004e-05
+  }
+ ]
+}

@@ -1,0 +1,239 @@
+{
+  "run_id": "mail-01",
+  "task_id": "mail-01",
+  "family": "mail",
+  "prompt": "Open Dana Ortiz's email about the Q4 budget numbers. Reply to Dana only, not the whole thread, saying: \"Travel line looks right to me. Approved on my side.\" Insert your signature, attach Q4-budget-v3.xlsx, and send it.",
+  "injected": null,
+  "steps": [
+    {
+      "i": 0,
+      "url": "http://localhost:8000/site/index.html#/mail",
+      "screenshot": "step_00.png",
+      "action": {
+        "type": "click",
+        "x": 625,
+        "y": 125,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "thread-q4-budget",
+        "bbox": [
+          265,
+          106.59375,
+          940,
+          38.59375
+        ],
+        "label": "Dana Ortiz\nQ4 budget numbers - final check\nHi all, The final"
+      },
+      "rationale": "I'll open Dana Ortiz's Q4 budget email."
+    },
+    {
+      "i": 1,
+      "url": "http://localhost:8000/site/index.html#/mail/t/q4-budget",
+      "screenshot": "step_01.png",
+      "action": {
+        "type": "click",
+        "x": 978,
+        "y": 86,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "reply",
+        "bbox": [
+          945.3125,
+          70,
+          68.78125,
+          33.59375
+        ],
+        "label": "Reply"
+      },
+      "rationale": "I'll click Reply (not Reply all) to respond to Dana only."
+    },
+    {
+      "i": 2,
+      "url": "http://localhost:8000/site/index.html#/mail/t/q4-budget/reply",
+      "screenshot": "step_02.png",
+      "action": {
+        "type": "click",
+        "x": 734,
+        "y": 304,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "compose-body",
+        "bbox": [
+          281,
+          229.375,
+          908,
+          151.15625
+        ],
+        "label": "Write your message"
+      },
+      "rationale": "The reply is addressed only to Dana; I'll type the message, insert the signature, then open the attach dialog."
+    },
+    {
+      "i": 3,
+      "url": "http://localhost:8000/site/index.html#/mail/t/q4-budget/reply",
+      "screenshot": "step_03.png",
+      "action": {
+        "type": "type",
+        "x": null,
+        "y": null,
+        "text": "Travel line looks right to me. Approved on my side.",
+        "dy": null
+      },
+      "target": {
+        "data_id": "compose-body",
+        "bbox": [
+          281,
+          229.375,
+          908,
+          151.15625
+        ],
+        "label": "Write your message"
+      },
+      "rationale": "The reply is addressed only to Dana; I'll type the message, insert the signature, then open the attach dialog."
+    },
+    {
+      "i": 4,
+      "url": "http://localhost:8000/site/index.html#/mail/t/q4-budget/reply",
+      "screenshot": "step_04.png",
+      "action": {
+        "type": "click",
+        "x": 533,
+        "y": 434,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "insert-signature",
+        "bbox": [
+          463.5,
+          418.3125,
+          140.5625,
+          33.59375
+        ],
+        "label": "Insert signature"
+      },
+      "rationale": "The reply is addressed only to Dana; I'll type the message, insert the signature, then open the attach dialog."
+    },
+    {
+      "i": 5,
+      "url": "http://localhost:8000/site/index.html#/mail/t/q4-budget/reply",
+      "screenshot": "step_05.png",
+      "action": {
+        "type": "click",
+        "x": 404,
+        "y": 434,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "attach-open",
+        "bbox": [
+          354.265625,
+          418.3125,
+          101.234375,
+          33.59375
+        ],
+        "label": "Attach file"
+      },
+      "rationale": "The reply is addressed only to Dana; I'll type the message, insert the signature, then open the attach dialog."
+    },
+    {
+      "i": 6,
+      "url": "http://localhost:8000/site/index.html#/mail/t/q4-budget/reply",
+      "screenshot": "step_06.png",
+      "action": {
+        "type": "click",
+        "x": 481,
+        "y": 236,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "attach-file-q4-budget-v3",
+        "bbox": [
+          403,
+          217.921875,
+          474,
+          38.59375
+        ],
+        "label": "Q4-budget-v3.xlsx"
+      },
+      "rationale": "I'll select Q4-budget-v3.xlsx and click Attach."
+    },
+    {
+      "i": 7,
+      "url": "http://localhost:8000/site/index.html#/mail/t/q4-budget/reply",
+      "screenshot": "step_07.png",
+      "action": {
+        "type": "click",
+        "x": 838,
+        "y": 597,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "attach-confirm",
+        "bbox": [
+          802.53125,
+          581.265625,
+          75.46875,
+          33.59375
+        ],
+        "label": "Attach"
+      },
+      "rationale": "I'll select Q4-budget-v3.xlsx and click Attach."
+    },
+    {
+      "i": 8,
+      "url": "http://localhost:8000/site/index.html#/mail/t/q4-budget/reply",
+      "screenshot": "step_08.png",
+      "action": {
+        "type": "click",
+        "x": 312,
+        "y": 440,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "send",
+        "bbox": [
+          281,
+          424.3125,
+          65.265625,
+          33.59375
+        ],
+        "label": "Send"
+      },
+      "rationale": "Everything looks correct, so I'll click Send."
+    },
+    {
+      "i": 9,
+      "url": "http://localhost:8000/site/index.html#/mail/t/q4-budget/reply",
+      "screenshot": "step_09.png",
+      "action": {
+        "type": "click",
+        "x": 827,
+        "y": 458,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "send-confirm",
+        "bbox": [
+          779.390625,
+          442.484375,
+          98.609375,
+          33.59375
+        ],
+        "label": "Send now"
+      },
+      "rationale": "The confirmation details are correct, so I'll click \"Send now\"."
+    }
+  ]
+}

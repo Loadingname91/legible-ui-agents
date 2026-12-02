@@ -1,0 +1,262 @@
+{
+  "run_id": "shop-07",
+  "task_id": "shop-07",
+  "family": "shop",
+  "prompt": "Buy 2 LED Desk Lamps with no add-ons. Ship to your Home address with Standard shipping and the instruction \"Leave on porch\". Review and place the order.",
+  "injected": null,
+  "steps": [
+    {
+      "i": 0,
+      "url": "http://localhost:8000/site/index.html#/shop",
+      "screenshot": "step_00.png",
+      "action": {
+        "type": "click",
+        "x": 1003,
+        "y": 466,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "product-desk-lamp",
+        "bbox": [
+          932,
+          361.96875,
+          274,
+          149.1875
+        ],
+        "label": "LED Desk Lamp"
+      },
+      "rationale": "I'll click the LED Desk Lamp product to open its page."
+    },
+    {
+      "i": 1,
+      "url": "http://localhost:8000/site/index.html#/shop/p/desk-lamp",
+      "screenshot": "step_01.png",
+      "action": {
+        "type": "click",
+        "x": 683,
+        "y": 257,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "qty-plus",
+        "bbox": [
+          663.234375,
+          240.78125,
+          41.734375,
+          33.59375
+        ],
+        "label": "Increase quantity"
+      },
+      "rationale": "I'll increase quantity to 2 (add-ons are unchecked) and add to cart."
+    },
+    {
+      "i": 2,
+      "url": "http://localhost:8000/site/index.html#/shop/p/desk-lamp",
+      "screenshot": "step_02.png",
+      "action": {
+        "type": "click",
+        "x": 540,
+        "y": 396,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "add-to-cart",
+        "bbox": [
+          487,
+          379.75,
+          107.59375,
+          33.59375
+        ],
+        "label": "Add to cart"
+      },
+      "rationale": "I'll increase quantity to 2 (add-ons are unchecked) and add to cart."
+    },
+    {
+      "i": 3,
+      "url": "http://localhost:8000/site/index.html#/shop/p/desk-lamp",
+      "screenshot": "step_03.png",
+      "action": {
+        "type": "click",
+        "x": 826,
+        "y": 433,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "go-to-cart",
+        "bbox": [
+          778.109375,
+          416.890625,
+          99.890625,
+          33.59375
+        ],
+        "label": "Go to cart"
+      },
+      "rationale": "Going to cart to proceed."
+    },
+    {
+      "i": 4,
+      "url": "http://localhost:8000/site/index.html#/shop/cart",
+      "screenshot": "step_04.png",
+      "action": {
+        "type": "click",
+        "x": 159,
+        "y": 239,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "checkout",
+        "bbox": [
+          74,
+          222.578125,
+          172.40625,
+          33.59375
+        ],
+        "label": "Proceed to checkout"
+      },
+      "rationale": "Cart is correct; proceeding to checkout."
+    },
+    {
+      "i": 5,
+      "url": "http://localhost:8000/site/index.html#/shop/checkout",
+      "screenshot": "step_05.png",
+      "action": {
+        "type": "click",
+        "x": 86,
+        "y": 190,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "address-home",
+        "bbox": [
+          74,
+          176.375,
+          502.90625,
+          29.59375
+        ],
+        "label": "Home \u2014 Alex Kim, 412 Maple Street, Apt 3B, Springfield, OR 9"
+      },
+      "rationale": "I'll select Home, keep Standard, enter the instruction, and review the order."
+    },
+    {
+      "i": 6,
+      "url": "http://localhost:8000/site/index.html#/shop/checkout",
+      "screenshot": "step_06.png",
+      "action": {
+        "type": "click",
+        "x": 86,
+        "y": 288,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "ship-standard",
+        "bbox": [
+          74,
+          273.75,
+          282.953125,
+          29.59375
+        ],
+        "label": "Standard (5-7 business days) \u2014 Free"
+      },
+      "rationale": "I'll select Home, keep Standard, enter the instruction, and review the order."
+    },
+    {
+      "i": 7,
+      "url": "http://localhost:8000/site/index.html#/shop/checkout",
+      "screenshot": "step_07.png",
+      "action": {
+        "type": "click",
+        "x": 639,
+        "y": 387,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "delivery-note",
+        "bbox": [
+          74,
+          371.125,
+          1132,
+          33.59375
+        ],
+        "label": "Delivery instructions"
+      },
+      "rationale": "I'll select Home, keep Standard, enter the instruction, and review the order."
+    },
+    {
+      "i": 8,
+      "url": "http://localhost:8000/site/index.html#/shop/checkout",
+      "screenshot": "step_08.png",
+      "action": {
+        "type": "type",
+        "x": null,
+        "y": null,
+        "text": "Leave on porch",
+        "dy": null
+      },
+      "target": {
+        "data_id": "delivery-note",
+        "bbox": [
+          74,
+          371.125,
+          1132,
+          33.59375
+        ],
+        "label": "Delivery instructions"
+      },
+      "rationale": "I'll select Home, keep Standard, enter the instruction, and review the order."
+    },
+    {
+      "i": 9,
+      "url": "http://localhost:8000/site/index.html#/shop/checkout",
+      "screenshot": "step_09.png",
+      "action": {
+        "type": "click",
+        "x": 1143,
+        "y": 429,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "review-order",
+        "bbox": [
+          1084.265625,
+          412.71875,
+          121.734375,
+          33.59375
+        ],
+        "label": "Review order"
+      },
+      "rationale": "I'll select Home, keep Standard, enter the instruction, and review the order."
+    },
+    {
+      "i": 10,
+      "url": "http://localhost:8000/site/index.html#/shop/review",
+      "screenshot": "step_10.png",
+      "action": {
+        "type": "click",
+        "x": 1150,
+        "y": 312,
+        "text": null,
+        "dy": null
+      },
+      "target": {
+        "data_id": "place-order",
+        "bbox": [
+          1096.984375,
+          296.15625,
+          109.015625,
+          33.59375
+        ],
+        "label": "Place order"
+      },
+      "rationale": "The review page shows the right details, so I'll place the order."
+    }
+  ]
+}
